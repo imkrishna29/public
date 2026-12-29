@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MIDNIGHT EVENT — 31 December 2026</title>
+  <meta name="description" content="Premium New Year's Eve event tickets. Midnight Event — 31 December 2026." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="icon" href="/logo.svg" type="image/svg+xml" />
+</head>
+<body>
+  <div id="demo-banner" class="demo-banner hidden">
+    <strong>DEMO MODE</strong> — Bookings, emails and payments are simulated. Data resets on server restart.
+  </div>
+
+  <nav class="site-nav" id="nav">
+    <div class="container">
+      <a href="/" class="logo">MIDNIGHT<span>.</span></a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#passes">Passes</a></li>
+        <li><a href="#book">Book</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <a href="#book" class="btn btn-primary btn-sm nav-cta">Get Tickets</a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Menu">☰</button>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container hero-content">
+      <p class="eyebrow">New Year's Eve 2026</p>
+      <h1 id="hero-title">MIDNIGHT EVENT</h1>
+      <p class="date" id="hero-date">31 DECEMBER 2026</p>
+      <p class="tagline" id="hero-tagline">A Premium New Year's Eve Experience</p>
+      <div class="hero-actions">
+        <a href="#book" class="btn btn-gold">Book Your Pass</a>
+        <a href="#passes" class="btn btn-outline">View Passes</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow">The Night</p>
+        <h2>An Unforgettable Beginning</h2>
+        <p id="event-description">Ring in the New Year under the stars. Exclusive passes, world-class entertainment, and a night built for celebration.</p>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <div class="card-icon">✦</div>
+          <h3>Curated Experience</h3>
+          <p>Live performances, ambient design, and a carefully paced night from dusk to midnight.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">◈</div>
+          <h3>Premium Venue</h3>
+          <p id="venue-text">Jaipur, Rajasthan — intimate capacity, elevated hospitality.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">◉</div>
+          <h3>Digital Entry</h3>
+          <p>QR-coded official passes delivered on WhatsApp after payment verification.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="passes">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow">Admission</p>
+        <h2>Choose Your Pass</h2>
+        <p>Prices are set by the organiser. Select a pass and complete booking below.</p>
+      </div>
+      <div class="pass-grid" id="pass-grid">
+        <!-- Filled by JS -->
+      </div>
+    </div>
+  </section>
+
+  <section id="book" class="booking-section">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow">Reserve</p>
+        <h2>Book Your Tickets</h2>
+        <p>Pay via UPI, submit your booking, and receive your official pass on WhatsApp after verification.</p>
+      </div>
+      <div class="booking-layout">
+        <div class="form-card">
+          <form id="booking-form" novalidate>
+            <div class="form-group">
+              <label for="customerName">Full Name *</label>
+              <input type="text" id="customerName" name="customerName" placeholder="As on your ID" required maxlength="80" autocomplete="name" />
+              <div class="form-error" id="err-name"></div>
+            </div>
+            <div class="form-group">
+              <label for="whatsappNumber">WhatsApp Number *</label>
+              <input type="tel" id="whatsappNumber" name="whatsappNumber" placeholder="10-digit Indian mobile" required maxlength="15" autocomplete="tel" />
+              <div class="hint">Ticket will be sent to this WhatsApp number</div>
+              <div class="form-error" id="err-phone"></div>
+            </div>
+            <div class="form-group">
+              <label for="passType">Pass Category *</label>
+              <select id="passType" name="passType" required>
+                <option value="">Select pass</option>
+                <option value="single">Single Pass</option>
+                <option value="couple">Couple Pass</option>
+                <option value="family">Family Pass</option>
+              </select>
+              <div class="form-error" id="err-pass"></div>
+            </div>
+            <div class="form-group">
+              <label for="quantity">Quantity *</label>
+              <select id="quantity" name="quantity" required>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-primary" id="btn-show-payment" style="width:100%">Continue to Payment</button>
+          </form>
+
+          <div class="payment-panel" id="payment-panel">
+            <h3 style="font-family:var(--font-serif);margin-bottom:12px;">Pay via UPI</h3>
+            <div class="upi-box">
+              <p style="color:var(--text-muted);font-size:14px;">Scan QR or pay to UPI ID</p>
+              <img id="upi-qr" src="/upi-qr-placeholder.svg" alt="UPI QR Code" />
+              <p class="upi-id" id="upi-id-display">midnight@upi</p>
+              <p style="font-size:13px;color:var(--text-dim);margin-top:4px;" id="upi-payee">Midnight Event</p>
+            </div>
+            <ol class="steps">
+              <li>Open any UPI app (GPay, PhonePe, Paytm, BHIM…)</li>
+              <li>Pay the exact amount shown in the summary</li>
+              <li>After payment succeeds, click the button below</li>
+            </ol>
+            <p style="font-size:13px;color:var(--text-dim);margin-bottom:16px;">
+              Do not enter UTR numbers. Payment is verified manually by the organiser. You will receive your ticket on WhatsApp after approval.
+            </p>
+            <button type="button" class="btn btn-gold" id="btn-submit-booking" style="width:100%">
+              I HAVE PAID — SUBMIT BOOKING
+            </button>
+            <div id="booking-alert" class="mt-2"></div>
+          </div>
+        </div>
+
+        <div class="summary-card">
+          <h3 style="font-family:var(--font-serif);margin-bottom:20px;">Booking Summary</h3>
+          <div class="summary-row"><span>Pass</span><span id="sum-pass">—</span></div>
+          <div class="summary-row"><span>Unit price</span><span id="sum-unit">—</span></div>
+          <div class="summary-row"><span>Quantity</span><span id="sum-qty">—</span></div>
+          <div class="summary-total"><span>Total</span><span id="sum-total">₹0</span></div>
+          <div class="alert alert-info mt-2" style="font-size:13px;">
+            Amount is calculated on the server. Please pay the exact total shown here.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow">Help</p>
+        <h2>Frequently Asked Questions</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button type="button">How does payment work? <span>+</span></button>
+          <div class="answer">Pay the exact amount via UPI using the QR code or UPI ID shown. After you pay, submit the booking. The organiser verifies the payment in their bank/UPI app and then approves your ticket. No UTR or screenshot is required from you.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button">When will I receive my ticket? <span>+</span></button>
+          <div class="answer">After payment is verified and the booking is approved, you will receive your official entry pass (complete ticket image with QR code) on the WhatsApp number you provided.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button">Can I transfer my ticket? <span>+</span></button>
+          <div class="answer">Tickets are issued in the name provided at booking. Contact the organiser for any transfer requests before the event.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button">What if my booking is rejected? <span>+</span></button>
+          <div class="answer">If payment cannot be verified, the booking is rejected. Please contact the organiser with your booking reference for assistance.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <a href="/" class="logo">MIDNIGHT<span>.</span></a>
+      <p id="footer-contact">Contact: krishnasaxena315@gmail.com</p>
+      <p style="margin-top:8px;">© 2026 Midnight Event. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="/main.js"></script>
+</body>
+</html>

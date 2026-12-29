@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ticket Verification — Midnight Event</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="verify-result" id="result">
+    <div class="verify-icon" id="icon">…</div>
+    <h2 id="title" style="font-family:var(--font-serif);margin-bottom:8px">Checking…</h2>
+    <p id="message" style="color:var(--text-muted);margin-bottom:20px"></p>
+    <div id="details" style="text-align:left;font-size:14px"></div>
+  </div>
+  <script>
+    (async function () {
+      const parts = location.pathname.split('/');
+      const token = parts[parts.length - 1];
+      const box = document.getElementById('result');
+      try {
+        const res = await fetch('/ticket/api/verify/' + encodeURIComponent(token));
+        const data = await res.json();
+        if (data.valid) {
+          box.classList.add('valid');
+          document.getElementById('icon').textContent = '✓';
+          document.getElementById('title').textContent = 'Valid Ticket';
+        } else if (data.status === 'used') {
+          box.classList.add('used');
+          document.getElementById('icon').textContent = '✕';
+          document.getElementById('title').textContent = 'Already Used';
+        } else {
+          box.classList.add('invalid');
+          document.getElementById('icon').textContent = '✕';
+          document.getElementById('title').textContent = 'Invalid Ticket';
+        }
+        document.getElementById('message').textContent = data.message || '';
+        if (data.ticketId) {
+          document.getElementById('details').innerHTML = `
+            <div class="summary-row"><span>Event</span><span>${data.eventName || ''}</span></div>
+            <div class="summary-row"><span>Date</span><span>${data.eventDate || ''}</span></div>
+            <div class="summary-row"><span>Ticket ID</span><span><code>${data.ticketId}</code></span></div>
+            <div class="summary-row"><span>Pass</span><span>${data.passLabel || data.passType || ''}</span></div>
+            ${data.customerName ? `<div class="summary-row"><span>Guest</span><span>${data.customerName}</span></div>` : ''}
+          `;
+        }
+      } catch (e) {
+        box.classList.add('invalid');
+        document.getElementById('icon').textContent = '✕';
+        document.getElementById('title').textContent = 'Error';
+        document.getElementById('message').textContent = 'Could not verify ticket.';
+      }
+    })();
+  </script>
+</body>
+</html>

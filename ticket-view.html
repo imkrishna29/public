@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your Ticket — Midnight Event</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="ticket-page">
+    <p class="eyebrow">Official Entry Pass</p>
+    <h1 style="font-family:var(--font-serif);margin-bottom:24px" id="title">Your Ticket</h1>
+    <div id="content">
+      <p style="color:var(--text-muted)">Loading…</p>
+    </div>
+  </div>
+  <script>
+    (async function () {
+      const parts = location.pathname.split('/');
+      const ref = parts[parts.length - 1];
+      const box = document.getElementById('content');
+      try {
+        const res = await fetch('/ticket/by-ref/' + encodeURIComponent(ref));
+        const data = await res.json();
+        if (!res.ok) {
+          box.innerHTML = `<div class="alert alert-error">${data.error || 'Not available'}</div>`;
+          return;
+        }
+        document.getElementById('title').textContent = data.ticketId;
+        box.innerHTML = `
+          <img class="ticket-img" src="${data.ticketImagePath}" alt="Ticket" id="ticket-img" />
+          <div class="ticket-actions">
+            <a class="btn btn-primary" href="${data.ticketImagePath}" download="${data.ticketId}.png">Download PNG</a>
+            <button class="btn btn-outline" onclick="window.print()">Print</button>
+          </div>
+          <p style="margin-top:16px;color:var(--text-dim);font-size:13px">
+            ${data.customerName} · ${data.passLabel} · ${data.eventDate}
+            ${data.checkedInAt ? '<br><span style="color:var(--danger)">Already checked in</span>' : ''}
+          </p>
+        `;
+      } catch (e) {
+        box.innerHTML = '<div class="alert alert-error">Could not load ticket.</div>';
+      }
+    })();
+  </script>
+</body>
+</html>

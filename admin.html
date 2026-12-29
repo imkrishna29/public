@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Dashboard — Midnight Event</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body class="admin-body">
+  <div id="demo-banner" class="demo-banner hidden">
+    <strong>DEMO MODE</strong> — Emails logged to console. Payments are not real.
+  </div>
+
+  <div class="admin-shell">
+    <aside class="admin-sidebar" id="sidebar">
+      <div class="logo">MIDNIGHT<span>.</span></div>
+      <nav class="admin-nav">
+        <a href="#dashboard" class="active" data-view="dashboard">Dashboard</a>
+        <a href="#bookings" data-view="bookings">Bookings</a>
+        <a href="#settings" data-view="settings">Settings</a>
+        <a href="#checkin" data-view="checkin">Check-in</a>
+        <a href="#" id="btn-logout" style="margin-top:24px;color:var(--danger)">Sign Out</a>
+      </nav>
+    </aside>
+
+    <main class="admin-main">
+      <div class="admin-header">
+        <div>
+          <h2 id="view-title" style="font-family:var(--font-serif);font-size:1.5rem">Dashboard</h2>
+          <p style="color:var(--text-muted);font-size:13px" id="admin-email"></p>
+        </div>
+        <button class="btn btn-outline btn-sm" id="btn-refresh">Refresh</button>
+      </div>
+
+      <!-- Dashboard -->
+      <div id="view-dashboard">
+        <div class="stats-grid" id="stats-grid">
+          <div class="stat-card"><div class="label">Total</div><div class="value" id="st-total">0</div></div>
+          <div class="stat-card"><div class="label">Pending</div><div class="value warn" id="st-pending">0</div></div>
+          <div class="stat-card"><div class="label">Approved</div><div class="value teal" id="st-approved">0</div></div>
+          <div class="stat-card"><div class="label">Rejected</div><div class="value" id="st-rejected">0</div></div>
+          <div class="stat-card"><div class="label">Approved ₹</div><div class="value gold" id="st-amount">0</div></div>
+        </div>
+        <div class="table-wrap">
+          <div style="padding:16px;border-bottom:1px solid var(--border)"><strong>Recent bookings</strong></div>
+          <div style="overflow-x:auto">
+            <table class="data" id="recent-table">
+              <thead>
+                <tr>
+                  <th>Ref</th><th>Name</th><th>Pass</th><th>Amount</th><th>Status</th><th></th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bookings -->
+      <div id="view-bookings" class="hidden">
+        <div class="table-wrap">
+          <div class="table-toolbar">
+            <input type="search" id="search-q" placeholder="Search name, phone, ref…" style="flex:1;min-width:180px" />
+            <select id="filter-status">
+              <option value="all">All statuses</option>
+              <option value="pending">Pending</option>
+              <option value="approved">Approved</option>
+              <option value="rejected">Rejected</option>
+            </select>
+            <button class="btn btn-outline btn-sm" id="btn-search">Search</button>
+          </div>
+          <div style="overflow-x:auto">
+            <table class="data" id="bookings-table">
+              <thead>
+                <tr>
+                  <th>Ref</th><th>Name</th><th>WhatsApp</th><th>Pass</th><th>Qty</th><th>Amount</th><th>Status</th><th>Actions</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Settings -->
+      <div id="view-settings" class="hidden">
+        <div class="form-card" style="max-width:640px">
+          <form id="settings-form">
+            <div class="form-group">
+              <label>Event Name</label>
+              <input type="text" id="s-eventName" />
+            </div>
+            <div class="form-group">
+              <label>Event Date Display</label>
+              <input type="text" id="s-eventDateDisplay" />
+            </div>
+            <div class="form-group">
+              <label>Tagline</label>
+              <input type="text" id="s-eventTagline" />
+            </div>
+            <div class="form-group">
+              <label>Description</label>
+              <textarea id="s-eventDescription" rows="3" style="width:100%;padding:12px;background:var(--bg);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:inherit"></textarea>
+            </div>
+            <div class="form-group">
+              <label>Venue</label>
+              <input type="text" id="s-venue" />
+            </div>
+            <h4 style="margin:20px 0 12px;color:var(--gold)">Pass Prices (₹)</h4>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+              <div class="form-group">
+                <label>Single</label>
+                <input type="number" id="s-price-single" min="0" />
+              </div>
+              <div class="form-group">
+                <label>Couple</label>
+                <input type="number" id="s-price-couple" min="0" />
+              </div>
+              <div class="form-group">
+                <label>Family</label>
+                <input type="number" id="s-price-family" min="0" />
+              </div>
+            </div>
+            <h4 style="margin:20px 0 12px;color:var(--gold)">UPI Payment</h4>
+            <div class="form-group">
+              <label>UPI ID</label>
+              <input type="text" id="s-upiId" />
+            </div>
+            <div class="form-group">
+              <label>Payee Name</label>
+              <input type="text" id="s-upiPayeeName" />
+            </div>
+            <div class="form-group">
+              <label>Payment QR Image URL</label>
+              <input type="text" id="s-paymentQrUrl" placeholder="/upi-qr-placeholder.svg" />
+            </div>
+            <div class="form-group">
+              <label>Contact Email</label>
+              <input type="email" id="s-contactEmail" />
+            </div>
+            <div class="form-group">
+              <label>Contact WhatsApp</label>
+              <input type="text" id="s-contactWhatsApp" />
+            </div>
+            <button type="submit" class="btn btn-primary">Save Settings</button>
+            <div id="settings-msg" class="mt-2"></div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Check-in -->
+      <div id="view-checkin" class="hidden">
+        <div class="form-card" style="max-width:420px">
+          <h3 style="font-family:var(--font-serif);margin-bottom:16px">Gate Check-in</h3>
+          <p style="color:var(--text-muted);font-size:14px;margin-bottom:16px">Enter Ticket ID (e.g. MID-2026-000001) or scan verification result.</p>
+          <div class="form-group">
+            <label>Ticket ID</label>
+            <input type="text" id="checkin-id" placeholder="MID-2026-000001" />
+          </div>
+          <button class="btn btn-primary" id="btn-checkin">Mark as Used</button>
+          <div id="checkin-result" class="mt-2"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Booking detail modal -->
+  <div class="modal-overlay" id="modal">
+    <div class="modal">
+      <h3>Booking Details</h3>
+      <div id="modal-body"></div>
+      <div class="modal-actions" id="modal-actions"></div>
+    </div>
+  </div>
+
+  <script src="/admin.js"></script>
+</body>
+</html>

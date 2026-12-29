@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Login — Midnight Event</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body class="admin-body">
+  <div id="demo-banner" class="demo-banner hidden">
+    <strong>DEMO MODE</strong> — Use the default admin credentials from README / .env.example
+  </div>
+  <div class="login-page">
+    <div class="login-card">
+      <h1>Admin Login</h1>
+      <p class="sub">Midnight Event Dashboard</p>
+      <form id="login-form">
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" required autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" required autocomplete="current-password" />
+        </div>
+        <div id="login-error" class="form-error"></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:8px">Sign In</button>
+      </form>
+    </div>
+  </div>
+  <script>
+    fetch('/api/settings').then(r => r.json()).then(s => {
+      if (s.demoMode) {
+        document.body.classList.add('has-demo');
+        document.getElementById('demo-banner').classList.remove('hidden');
+      }
+    }).catch(() => {});
+
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const err = document.getElementById('login-error');
+      err.classList.remove('show');
+      const res = await fetch('/api/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: document.getElementById('email').value.trim(),
+          password: document.getElementById('password').value,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        err.textContent = data.error || 'Login failed';
+        err.classList.add('show');
+        return;
+      }
+      window.location.href = data.redirect || '/admin';
+    });
+  </script>
+</body>
+</html>
